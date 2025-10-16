@@ -1,59 +1,97 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Patientenbeurteilung</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="style.css" />
-  <script defer src="app.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Patientenbeurteilung</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="stylesheet" href="style.css" />
+<script defer src="app.js"></script>
 </head>
 <body>
-  <header>
-    <h1>Strukturierte Patientenbeurteilung</h1>
-  </header>
+<header>
+<h1>Strukturierte Patientenbeurteilung</h1>
+</header>
+<main>
 
-  <main>
-    <section>
-      <h2>x-ABCDE</h2>
-      <label>x: <input id="x" placeholder="Lebensbedrohliche Blutung?" /></label>
-      <label>A: <input id="a" placeholder="Atemwege frei?" /></label>
-      <label>B: <input id="b" placeholder="Atmung (AF, SpO₂, Symmetrie...)" /></label>
-      <label>C: <input id="c" placeholder="Kreislauf (HF, RR, Haut...)" /></label>
-      <label>D: <input id="d" placeholder="Neurologisch (GCS, Pupillen, BZ)" /></label>
-      <label>E: <input id="e" placeholder="Exposure/Environment" /></label>
-    </section>
+<!-- xABCDE Accordion -->
+<section class="accordion">
+  <button class="accordion-btn">x-ABCDE</button>
+  <div class="panel">
+    <h3>x – Lebensbedrohliche Blutung</h3>
+    <label><input type="checkbox" id="x1"> starke Blutung sichtbar</label>
+    <label><input type="checkbox" id="x2"> Tourniquet angelegt</label>
+    <label><input type="checkbox" id="x3"> Druckverband</label>
 
-    <section>
-      <h2>SAMPLER</h2>
-      <label>S: <input id="s" placeholder="Symptome" /></label>
-      <label>A: <input id="allergien" placeholder="Allergien" /></label>
-      <label>M: <input id="med" placeholder="Medikamente" /></label>
-      <label>P: <input id="pmh" placeholder="Patientenvorgeschichte" /></label>
-      <label>L: <input id="lastmeal" placeholder="Letzte Mahlzeit" /></label>
-      <label>E: <input id="ereignis" placeholder="Ereignis" /></label>
-      <label>R: <input id="risiko" placeholder="Risikofaktoren" /></label>
-    </section>
+    <h3>A – Airway</h3>
+    <label><input type="checkbox" id="a1"> frei</label>
+    <label><input type="checkbox" id="a2"> verlegt</label>
+    <label><input type="checkbox" id="a3"> HWS stabilisiert</label>
 
-    <section>
-      <h2>OPQRST</h2>
-      <label>O: <input id="onset" placeholder="Beginn" /></label>
-      <label>P: <input id="provocation" placeholder="Was verschlimmert / verbessert?" /></label>
-      <label>Q: <input id="quality" placeholder="Schmerzcharakter" /></label>
-      <label>R: <input id="region" placeholder="Region / Ausstrahlung" /></label>
-      <label>S: <input id="severity" placeholder="Stärke (0–10)" /></label>
-      <label>T: <input id="time" placeholder="Zeitlicher Verlauf" /></label>
-    </section>
+    <h3>B – Breathing</h3>
+    <label><input type="checkbox" id="b1"> Spontanatmung vorhanden</label>
+    <label><input type="checkbox" id="b2"> AF >10 / <30</label>
+    <label><input type="checkbox" id="b3"> SpO₂ <94%</label>
+    <label><input type="checkbox" id="b4"> Zyanose</label>
 
-    <div class="buttons">
-      <button id="save">Speichern</button>
-      <button id="load">Laden</button>
-      <button id="clear">Zurücksetzen</button>
-    </div>
-  </main>
+    <h3>C – Circulation</h3>
+    <label><input type="checkbox" id="c1"> tastbarer Puls</label>
+    <label><input type="checkbox" id="c2"> Blutdruck <90 mmHg</label>
+    <label><input type="checkbox" id="c3"> Rekap-Zeit >2s</label>
+    <label><input type="checkbox" id="c4"> starke Blutung</label>
+    <label><input type="checkbox" id="c5"> kaltschweißig</label>
 
-  <footer>
-    <p>Offline-fähige PWA – xABCDE + SAMPLER + OPQRST</p>
-  </footer>
+    <h3>D – Disability</h3>
+    <label><input type="checkbox" id="d1"> GCS <15</label>
+    <label><input type="checkbox" id="d2"> Pupillen ungleich</label>
+    <label><input type="checkbox" id="d3"> Blutzucker <60 mg/dl</label>
+    <label><input type="checkbox" id="d4"> FAST+</label>
+    <label><input type="checkbox" id="d5"> AVPU</label>
+    <label><input type="checkbox" id="d6"> ZOPS</label>
+
+    <h3>E – Exposure</h3>
+    <label><input type="checkbox" id="e1"> Unterkühlung</label>
+    <label><input type="checkbox" id="e2"> weitere Verletzungen sichtbar</label>
+    <label><input type="checkbox" id="e3"> Kleidung entfernt / Patient abgedeckt</label>
+  </div>
+</section>
+
+<!-- SAMPLER Accordion -->
+<section class="accordion">
+  <button class="accordion-btn">SAMPLER</button>
+  <div class="panel">
+    <label>S: <input type="text" id="s" placeholder="Symptome"></label>
+    <label>A: <input type="text" id="allergien" placeholder="Allergien"></label>
+    <label>M: <input type="text" id="med" placeholder="Medikamente"></label>
+    <label>P: <input type="text" id="pmh" placeholder="Patientenvorgeschichte"></label>
+    <label>L: <input type="text" id="lastmeal" placeholder="Letzte Mahlzeit / Flüssigkeit"></label>
+    <label>E: <input type="text" id="ereignis" placeholder="Ereignis"></label>
+    <label>R: <input type="text" id="risiko" placeholder="Risikofaktoren / Umfeld"></label>
+  </div>
+</section>
+
+<!-- OPQRST Accordion -->
+<section class="accordion">
+  <button class="accordion-btn">OPQRST</button>
+  <div class="panel">
+    <label>O: <input type="text" id="onset" placeholder="Beginn"></label>
+    <label>P: <input type="text" id="provocation" placeholder="Was verschlimmert/verbessert?"></label>
+    <label>Q: <input type="text" id="quality" placeholder="Schmerzcharakter"></label>
+    <label>R: <input type="text" id="region" placeholder="Region/Ausstrahlung"></label>
+    <label>S: <input type="text" id="severity" placeholder="Stärke 0–10"></label>
+    <label>T: <input type="text" id="time" placeholder="Zeitlicher Verlauf/Dauer"></label>
+  </div>
+</section>
+
+<div class="buttons">
+  <button id="save">Speichern</button>
+  <button id="load">Laden</button>
+  <button id="clear">Zurücksetzen</button>
+</div>
+
+</main>
+<footer>
+<p>Offline-fähige PWA – xABCDE + SAMPLER + OPQRST</p>
+</footer>
 </body>
 </html>
