@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patientenbeurteilung</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Strukturierte Patientenbeurteilung</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2>x-ABCDE</h2>
+      <label>x: <input id="x" placeholder="Lebensbedrohliche Blutung?" /></label>
+      <label>A: <input id="a" placeholder="Atemwege frei?" /></label>
+      <label>B: <input id="b" placeholder="Atmung (AF, SpO₂, Symmetrie...)" /></label>
+      <label>C: <input id="c" placeholder="Kreislauf (HF, RR, Haut...)" /></label>
+      <label>D: <input id="d" placeholder="Neurologisch (GCS, Pupillen, BZ)" /></label>
+      <label>E: <input id="e" placeholder="Exposure/Environment" /></label>
+    </section>
+
+    <section>
+      <h2>SAMPLER</h2>
+      <label>S: <input id="s" placeholder="Symptome" /></label>
+      <label>A: <input id="allergien" placeholder="Allergien" /></label>
+      <label>M: <input id="med" placeholder="Medikamente" /></label>
+      <label>P: <input id="pmh" placeholder="Patientenvorgeschichte" /></label>
+      <label>L: <input id="lastmeal" placeholder="Letzte Mahlzeit" /></label>
+      <label>E: <input id="ereignis" placeholder="Ereignis" /></label>
+      <label>R: <input id="risiko" placeholder="Risikofaktoren" /></label>
+    </section>
+
+    <section>
+      <h2>OPQRST</h2>
+      <label>O: <input id="onset" placeholder="Beginn" /></label>
+      <label>P: <input id="provocation" placeholder="Was verschlimmert / verbessert?" /></label>
+      <label>Q: <input id="quality" placeholder="Schmerzcharakter" /></label>
+      <label>R: <input id="region" placeholder="Region / Ausstrahlung" /></label>
+      <label>S: <input id="severity" placeholder="Stärke (0–10)" /></label>
+      <label>T: <input id="time" placeholder="Zeitlicher Verlauf" /></label>
+    </section>
+
+    <div class="buttons">
+      <button id="save">Speichern</button>
+      <button id="load">Laden</button>
+      <button id="clear">Zurücksetzen</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>Offline-fähige PWA – xABCDE + SAMPLER + OPQRST</p>
+  </footer>
+</body>
+</html>
